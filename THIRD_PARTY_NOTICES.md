@@ -15,9 +15,11 @@ MITの対象部分を複製・再配布するときは、対応する著作権�
 | 本体用ファームとUSB通信仕様 | karaage / karaage0703 さんの [xangi-stackchan](https://github.com/karaage0703/xangi-stackchan) がベース。CoreS3版に表情、なで動作、LED制御などを追加 | [MIT](firmware/LICENSE.upstream) |
 | 頭のタッチセンサー | [M5Stack Technology CO LTD](https://github.com/m5stack/StackChan/tree/main/firmware) のドライバーを karaage0703 さんがArduino用に移植した Si12T | [M5StackのMIT](firmware/licenses/M5Stack-StackChan.txt)・[移植元のMIT](firmware/LICENSE.upstream) |
 | 表情の描画とプレビュー | Shinya Ishikawa さんの [M5Stack-Avatar](https://github.com/stack-chan/m5stack-avatar) の目・口・顔の定義などをPC向けに移植・拡張 | [MIT](tools/M5Stack-Avatar-LICENSE.txt) |
-| 四脚歩行台、STL・3MF、歩行ビューア | Yeq6X さんの [StackChan Strider](https://github.com/Yeq6X/stackchan-strider/tree/d434dcb0acd8c33072bb4bd9cef2b98621ebd26f) をP2S向けに配置。ビューアの形状と関節の座標を変換し、配色を変更 | [設計のMIT](Strider/LICENSE.txt)・[ビューア同梱のMIT](tools/walk_assets/LICENSE-Strider.txt) |
+| 四脚歩行台、STL・3MF、歩行ビューア | Yeq6X さんの [Stackchan Strider](https://github.com/Yeq6X/stackchan-strider/tree/d434dcb0acd8c33072bb4bd9cef2b98621ebd26f) をP2S向けに配置。ビューアの形状と関節の座標を変換し、配色を変更 | [設計のMIT](Strider/LICENSE.txt)・[ビューア同梱のMIT](tools/walk_assets/LICENSE-Strider.txt) |
 | ビューアの本体形状 | [M5Stackの構造データ](https://github.com/m5stack/M5_Hardware) をStrider経由で利用 | [MIT](tools/walk_assets/LICENSE-M5-Hardware.txt) |
 | 正面顔の検出器 | Rainer Lienhart さんによる [OpenCV 4.5.5の学習済み分類器](https://github.com/opencv/opencv/blob/4.5.5/data/haarcascades/haarcascade_frontalface_default.xml)。分類器を変更せず同梱 | [XML冒頭のIntelの使用条件・免責条項](tools/models/haarcascade_frontalface_default.xml) |
+
+実機で使う[歩行用ファームウェア](https://github.com/Yeq6X/stackchan-strider/blob/main/firmware/README.md)は Yeq6X さんが配布しています。このリポジトリには、同ファームウェアとWi-Fiで通信するWindows側の操作機能を収録しています。
 
 ## 任意の機能とビルド時の依存先
 

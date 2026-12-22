@@ -2,7 +2,7 @@ StackChan for Windows（非公式） — Windows x64
 
 ｽﾀｯｸﾁｬﾝは、ししかわさんが開発・公開した手のひらサイズのコミュニケーションロボットです。
 原作　https://github.com/stack-chan/stack-chan
-表情は M5Stack-Avatar、本体ファームは xangi-stackchan、四脚歩行は StackChan Strider を基にしています。
+表情は M5Stack-Avatar、本体ファームは xangi-stackchan、四脚歩行は Yeq6X さんの Stackchan Strider を基にしています。
 作者とライセンスの一覧は THIRD_PARTY_NOTICES.md にあります。
 
 1. ZIP版は、右クリックして「すべて展開」を選びます。
@@ -89,6 +89,10 @@ StackChan for Windows（非公式） — Windows x64
 実測角度の表示と首の自動追従には通常ファーム cores3-main-0.24-desktop.9 以降が必要です。
 
 四足歩行を試す（Strider）
+
+四脚の歩行台、歩行用ファーム、ブラウザ版3Dビューアの作者は Yeq6X さんです。
+Windows版では、PCで脚の動きを確認し、Wi-Fiで実機の移動方向や速度を指定できます。
+原作と組み立てガイド　https://github.com/Yeq6X/stackchan-strider
 
 1. 左の「歩行」を開き、「3D プレビュー」で「前進」を押します。本体なしで使えます。
    3D表示をドラッグすると視点が回ります。ホイールで拡大し、停止中にクランクを動かせます。
