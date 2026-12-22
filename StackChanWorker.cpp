@@ -22,6 +22,7 @@ static int runFaceWorker(const std::filesystem::path& model, bool sensitivityPer
     };
     // Level 3 keeps the original detection settings.
     constexpr Sensitivity levels[] = {{7, 46}, {6, 40}, {5, 34}, {4, 30}, {3, 26}};
+    // The bundled OpenCV cascade carries its own Intel license in the XML header.
     std::ifstream modelFile(model, std::ios::binary);
     if (!modelFile) throw std::runtime_error("Face model file not found.");
     const std::string xml((std::istreambuf_iterator<char>(modelFile)), {});

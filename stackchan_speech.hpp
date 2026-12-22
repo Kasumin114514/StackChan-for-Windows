@@ -9,6 +9,8 @@
 #include <winrt/Windows.Storage.Streams.h>
 #include <winrt/Windows.Media.SpeechSynthesis.h>
 
+// tools/speech.py sends one UTF-8 message on stdin and reads WAV bytes from stdout.
+// The Japanese voice comes from Windows. No voice model ships in this worker.
 inline int runSpeechWorker() {
     using winrt::Windows::Media::SpeechSynthesis::SpeechSynthesizer;
     using winrt::Windows::Storage::Streams::DataReader;
