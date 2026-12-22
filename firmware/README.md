@@ -1,6 +1,10 @@
 # firmware
 
-xangi-stackchan の Arduino (PlatformIO) ファーム群。xangi の SSE イベントを購読する USB シリアルブリッジ (Python 側 `xangi-stackchan` CLI) と連携する。
+[からあげさんの xangi-stackchan](https://github.com/karaage0703/xangi-stackchan) のArduino用ファームを、Windowsアプリから操作できるように拡張しました。CoreS3版では表情のほか、なで方に応じた反応やダンス中のLED制御も扱います。
+
+ｽﾀｯｸﾁｬﾝの作者は、ししかわさんです。原作は <https://github.com/stack-chan/stack-chan> で公開されています。[上流のMITライセンス](LICENSE.upstream)と[依存先・音声の利用条件](../THIRD_PARTY_NOTICES.md)もご確認ください。
+
+なでたときの音声は **Piper Plus:つくよみちゃん** です。埋め込み音声を取り出し、素材として再配布することはできません。[音声の出典と利用条件](../docs/nade-voice.md)
 
 ## 対応ハードウェアとファーム
 
@@ -9,7 +13,7 @@ xangi-stackchan の Arduino (PlatformIO) ファーム群。xangi の SSE イベ�
 ```
 firmware/
 ├── platformio.ini             # 全 env 集約 (cores3-main / atoms3r-main / basic-main 等)
-├── lib/scservo/               # Feetech SCServo Arduino C++ ライブラリ (Apache-2.0)
+├── lib/scservo/               # Feetech SCServo 用 Arduino C++ 実装 (MIT)
 └── examples/
     ├── cores3/                # CoreS3 系 (K151 / K151-R / CoreS3 単体)
     │   ├── main/                  ← 本体ファーム (cores3-main env)
@@ -48,7 +52,7 @@ firmware/
 - [m5stack/M5CoreS3](https://github.com/m5stack/M5CoreS3) (MIT) — CoreS3 内蔵カメラ用、`cores3-main` のみ
 - [meganetaaan/M5Stack-Avatar](https://github.com/stack-chan/m5stack-avatar) (MIT)
 - [CamM2325/MicroLink](https://github.com/CamM2325/microlink) — `cores3-main-tailnet` のみ。setup script が固定 commit を取得
-- `lib/scservo/` (Apache-2.0、本リポ同梱、`docs/scservo_protocol.md` のプロトコル仕様に基づく Arduino C++ 実装)
+- `lib/scservo/` ([MIT](lib/scservo/library.json)、karaage0703 さんによる同梱のArduino C++実装)
 
 ## ビルド・書き込み
 

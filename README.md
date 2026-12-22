@@ -1,6 +1,19 @@
 # StackChan for Windows
 
-M5Stackのｽﾀｯｸﾁｬﾝ（K151-R）をWindowsから操作するためのソースです。デスクトップアプリ、CoreS3用ファームウェア、Striderの歩行ビューアと3Dプリントデータを収録しています。
+机の上のｽﾀｯｸﾁｬﾝと目を合わせたり、好きなセリフを話してもらったり。M5Stack製のｽﾀｯｸﾁｬﾝ（K151-R）をWindowsから操作する、個人制作の非公式アプリです。
+
+## ｽﾀｯｸﾁｬﾝとは
+
+**ｽﾀｯｸﾁｬﾝの作者は、ししかわさん（Shinya Ishikawa / @meganetaaan）です。**
+2021年に[ししかわさんが公開した作品](https://protopedia.net/prototype/2345)から始まった、手のひらに乗るコミュニケーションロボットです。小さな画面の目がこちらを向き、少し遅れて首が動く。そのわずかな時間差が、目が合ったと感じさせてくれます。
+
+原作のGitHub　<https://github.com/stack-chan/stack-chan>
+
+設計やプログラムが公開され、作り手が自分のｽﾀｯｸﾁｬﾝに新しい表情や動きを加えてきました。[M5Stackとコミュニティが共同開発した製品版](https://github.com/m5stack/StackChan)も、その広がりの一つです。
+
+このアプリでは、顔の動きに合わせて首を振ったり、頭のなで方で反応を変えたりできます。さらに、Yeq6Xさんの[StackChan Strider](https://github.com/Yeq6X/stackchan-strider)を取り付けると、首を回す力で四本の脚を動かせます。
+
+## Windowsでできること
 
 | モード | 操作できること |
 | --- | --- |
@@ -50,6 +63,16 @@ Visual Studio 2022のC++ビルド環境、Windows SDK（C++/WinRTを含む）、
 .\.venv\Scripts\python.exe -m unittest discover -s tools
 ```
 
-## 出典
+## 制作にあたって
 
-各素材の利用条件は個別に確認してください。[元ファーム](firmware/LICENSE.upstream)、[M5Stack-Avatar](tools/M5Stack-Avatar-LICENSE.txt)、[Strider](Strider/LICENSE.txt)、[M5Stackハードウェア](tools/walk_assets/LICENSE-M5-Hardware.txt)のライセンスを収録しています。
+ししかわさん、日々いろいろなｽﾀｯｸﾁｬﾝを生み出してきたコミュニティの皆さん、そしてM5Stackの皆さんに感謝します。とくに、次の作品を土台にしています。
+
+- **表情**　ししかわさんの [M5Stack-Avatar](https://github.com/stack-chan/m5stack-avatar) を参考に、目・眉・口を組み合わせるプレビューを作りました。
+- **本体との通信**　からあげさんの [xangi-stackchan](https://github.com/karaage0703/xangi-stackchan) のファームウェアを基に、なでたときの反応やダンスなどを加えました。
+- **四脚歩行**　Yeq6Xさんの [StackChan Strider](https://github.com/Yeq6X/stackchan-strider) の設計と動作データ、[M5Stackの筐体データ](https://github.com/m5stack/M5_Hardware) を使って、Windows上で脚の動きを確認できるようにしました。
+
+## ライセンスと音声の利用
+
+原作の[二次創作ガイドライン](https://github.com/stack-chan/stack-chan/blob/main/GUIDELINE_ja.md)と、[本リポジトリの配布物ごとのライセンス・著作権表示](THIRD_PARTY_NOTICES.md)をご確認ください。このリポジトリの独自部分については、現時点で一括の利用許諾を設定していません。
+
+なでたときの音声は **Piper Plus:つくよみちゃん**（[つくよみちゃんコーパス](https://tyc.rei-yumesaki.net/material/corpus/)、CV.夢前黎、© Rei Yumesaki）です。動画などで音声を公開する方は、[つくよみちゃんの利用条件](docs/nade-voice.md)と[VOICEVOXの話者別クレジット](docs/voices.md)をご確認ください。

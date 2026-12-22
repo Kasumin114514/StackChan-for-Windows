@@ -17,10 +17,14 @@
 
 詳細は[モデルの利用条件](https://huggingface.co/ayousanz/piper-plus-tsukuyomi-chan)と[コーパスの規約](https://tyc.rei-yumesaki.net/material/corpus/#terms3)をご確認ください。配布時は画面の出典、注意事項と同梱文書を維持してください。
 
+## 本体に組み込んだ音声について
+
+本体でなでたときに再生する固定セリフも同じ声です。ファームのソースに含む二つのヘッダー（nade_voices.h、pet_cues.h）の音声を抜き出して再利用可能な素材として配布することはできません。動作の様子を動画などで公開するときは **Piper Plus:つくよみちゃん** と表示してください。
+
 ## ローカルでの処理
 
 - [元のなで声生成処理](https://github.com/karaage0703/xangi-stackchan/blob/main/scripts/gen_nade_voices.py)と[話速などの設定](https://github.com/karaage0703/xangi-stackchan/blob/main/src/xangi_stackchan/tts.py)を参考にしています。本体側の録音やファームは変更しません。
-- [Piper Plus v1.12.0](https://github.com/ayutaz/piper-plus/releases/tag/v1.12.0) の Windows x64 CLI と tsukuyomi-chan-6lang-fp16.onnx、専用の config.json、日本語辞書を tools/nade_voice に同梱しています。音声モデルと入力文章をPC内で処理します。初回だけPC向けの最適化ファイルの作成に数秒かかることがあります。合成に失敗した場合は画面にエラーを表示します。
+- [Piper Plus v1.12.0](https://github.com/ayutaz/piper-plus/releases/tag/v1.12.0) の Windows x64 CLI と tsukuyomi-chan-6lang-fp16.onnx、専用の config.json、日本語辞書を使用します。GitHubのソースにはこれらの実行ファイル、モデル、設定、辞書は含みません。音声モデルと入力文章をPC内で処理します。初回だけPC向けの最適化ファイルの作成に数秒かかることがあります。合成に失敗した場合は画面にエラーを表示します。
 - 言語 ja-en-zh-es-fr-pt、length-scale 1.5、noise-scale 0.667、noise-w 0.8。22,050 Hz の出力を本体のなで声と同じ11,025 Hzの16ビット・モノラルWAVに変換します。文章ごとに間や抑揚は変化します。
-- このPCでは、照合済みの firmware/examples/cores3/main/nade_voices.h があり、入力が5つの反応のいずれかと完全一致するときは、そのWAVを直接使います。例は「なでなで、ありがとう！」です。ファームのソースがないZIP版では同じ話者で合成します。
+- firmware/examples/cores3/main/nade_voices.h を照合でき、入力が5つの反応のいずれかと完全一致するときは、そのWAVを直接使います。例は「なでなで、ありがとう！」です。ファームのソースがないZIP版では同じ話者で合成します。
 - モデルの基盤部分は [Piper Plus Base](https://huggingface.co/ayousanz/piper-plus-base) の従来モデル（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）です。モデルファイル自体は変更していません。ライセンスと出典は tools/nade_voice の MODEL-CARD.md、LICENSE・NOTICE文書および日本語辞書の COPYING も参照してください。

@@ -7,6 +7,10 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
+    "THIRD_PARTY_NOTICES.md", "firmware/LICENSE.upstream", "Strider/LICENSE.txt",
+    "firmware/licenses/M5Stack-StackChan.txt", "firmware/licenses/M5Unified.txt",
+    "firmware/licenses/M5CoreS3.txt", "firmware/licenses/MicroLink.txt",
+    "firmware/licenses/wireguard-lwip.txt",
     "StackChan.exe", "StackChanWorker.exe", "最初にお読みください.txt", "tools/stackchan_app.py",
     "tools/mode_panel.py", "tools/mode_switch.py",
     "tools/dance_mode.py", "tools/dance_panel.py",
