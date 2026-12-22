@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://repo.llm.m5stack.com/m5stack-apt-repo/pool/jammy/ax630c/v1.10/lib-llm_1.10-m5stack1_arm64.deb",
+    "file": "lib-llm_1.10-m5stack1_arm64.deb",
+    "size": 62722732,
+    "sha256": "368a6996f1142f7b10acbb982446bedfaf4ed3e3dc007706ee693cbb70fc08bf"
+  },
+  {
+    "url": "https://repo.llm.m5stack.com/m5stack-apt-repo/pool/jammy/ax630c/v1.10/llm-openai-api_1.10-m5stack1_arm64.deb",
+    "file": "llm-openai-api_1.10-m5stack1_arm64.deb",
+    "size": 23387516,
+    "sha256": "5c787c1340b7ae72cb9d3a0d311d300ebaf5485a3c5f3820a384836b0f54f96c"
+  },
+  {
+    "url": "https://repo.llm.m5stack.com/m5stack-apt-repo/pool/jammy/ax630c/v1.12/llm-llm_1.12-m5stack1_arm64.deb",
+    "file": "llm-llm_1.12-m5stack1_arm64.deb",
+    "size": 28607092,
+    "sha256": "3bf26f7984bcd7020626d82c54f93a18fa26e23cc351db415905b8fae7adccf4"
+  },
+  {
+    "url": "https://repo.llm.m5stack.com/m5stack-apt-repo/pool/jammy/ax630c/v1.6/llm-sys_1.6-m5stack1_arm64.deb",
+    "file": "llm-sys_1.6-m5stack1_arm64.deb",
+    "size": 377260,
+    "sha256": "8d3c1c8b07298c34c1c3bbc8612a9023937d332a550968ad692925f37f0cbfa8"
+  },
+  {
+    "url": "https://repo.llm.m5stack.com/m5stack-apt-repo/pool/jammy/ax630c/v0.4/llm-model-qwen2.5-0.5B-p256-ax630c_0.4-m5stack1_arm64.deb",
+    "file": "llm-model-qwen2.5-0.5B-p256-ax630c_0.4-m5stack1_arm64.deb",
+    "size": 661623224,
+    "sha256": "561250b63afa146a403bc65d32a24e55bb75874c79ae3a948b768a13b11f41cf"
+  },
+  {
+    "url": "https://repo.llm.m5stack.com/m5stack-apt-repo/pool/jammy/ax630c/v0.4/llm-model-whisper-tiny_0.4-m5stack1_arm64.deb",
+    "file": "llm-model-whisper-tiny_0.4-m5stack1_arm64.deb",
+    "size": 174971422,
+    "sha256": "e6ae82bc71c4ae5e428b0dd7cdadefb31322c7c6f4f1742c37d2bb25434a7f17"
+  },
+  {
+    "url": "https://repo.llm.m5stack.com/m5stack-apt-repo/pool/jammy/ax630c/v1.8/llm-whisper_1.8-m5stack1_arm64.deb",
+    "file": "llm-whisper_1.8-m5stack1_arm64.deb",
+    "size": 486934,
+    "sha256": "4a47acc83d4b51ce937bf76826da2daed78cef58fb741d1511a9022a75a766d8"
+  }
+]

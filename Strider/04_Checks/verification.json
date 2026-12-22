@@ -1,0 +1,332 @@
+{
+  "slicer": "Bambu Studio 02.09.02.65",
+  "guide_sha256": "da2efef82191228041a39caa4c5c0f084a38fd3e6863610d277c47033025e4d8",
+  "machine": "P2S",
+  "excluded": "X >=128 AND Y >=128 mm",
+  "material": "PRINSFIL PLA",
+  "colors": [
+    "瑠璃",
+    "山吹"
+  ],
+  "settings": {
+    "printer_settings_id": "Bambu Lab P2S 0.4 nozzle",
+    "print_settings_id": "0.20mm Standard @BBL P2S",
+    "curr_bed_type": "Textured PEI Plate",
+    "bed_exclude_area": [
+      "128x128",
+      "256x128",
+      "256x256",
+      "128x256"
+    ],
+    "nozzle_diameter": [
+      "0.4"
+    ],
+    "filament_settings_id": [
+      "Generic PLA @BBL P2S",
+      "Generic PLA @BBL P2S"
+    ],
+    "filament_ids": [
+      "GFL99",
+      "GFL99"
+    ],
+    "filament_vendor": [
+      "Generic",
+      "Generic"
+    ],
+    "filament_type": [
+      "PLA",
+      "PLA"
+    ],
+    "filament_colour": [
+      "#004C97",
+      "#FFB500"
+    ],
+    "nozzle_temperature": [
+      "210",
+      "210",
+      "210",
+      "210",
+      "210",
+      "210"
+    ],
+    "nozzle_temperature_initial_layer": [
+      "210",
+      "210",
+      "210",
+      "210",
+      "210",
+      "210"
+    ],
+    "textured_plate_temp": [
+      "55",
+      "55"
+    ],
+    "textured_plate_temp_initial_layer": [
+      "55",
+      "55"
+    ],
+    "filament_max_volumetric_speed": [
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10"
+    ],
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "wall_loops": "2",
+    "sparse_infill_density": "15%",
+    "enable_support": "0",
+    "enable_prime_tower": "0",
+    "raft_layers": "0",
+    "filament_flow_ratio": [
+      "0.98",
+      "0.98",
+      "0.98",
+      "0.98",
+      "0.98",
+      "0.98"
+    ]
+  },
+  "verified_mesh_and_orientation": true,
+  "plates": [
+    {
+      "layers": 45,
+      "layer_height_mm": 0.2,
+      "extrusion_segments": 17220,
+      "travel_segments": 2614,
+      "max_z_mm": 9.0,
+      "edge_margin_mm": 47.22,
+      "forbidden_margin_lower_bound_mm": 48.99,
+      "feature_counts": {
+        "Inner wall": 88,
+        "Outer wall": 96,
+        "Gap infill": 42,
+        "Bottom surface": 1,
+        "Internal solid infill": 82,
+        "Sparse infill": 9,
+        "Top surface": 24,
+        "Floating vertical shell": 4,
+        "Bridge": 4,
+        "Custom": 1
+      },
+      "objects_with_toolpaths": 3,
+      "project": "P2S_Fit_Check.3mf",
+      "plate": 1,
+      "name": "Fit - Ruri",
+      "slot": 1,
+      "objects": 3,
+      "grams": 1.14,
+      "seconds": 772,
+      "bounds_mm": [
+        [
+          47.225,
+          69.0,
+          0.0
+        ],
+        [
+          129.49,
+          79.0,
+          8.95
+        ]
+      ],
+      "warnings": [],
+      "support": false,
+      "brim": false,
+      "filament_changes": 0,
+      "project_sha256": "7c213c2006999afd2759a62abe09b9308f73b07bd28acb71c25429403c86a66c",
+      "gcode_md5": "d7e7c51ea3c9b11b021e1fe6a59d039b"
+    },
+    {
+      "layers": 55,
+      "layer_height_mm": 0.2,
+      "extrusion_segments": 28370,
+      "travel_segments": 4209,
+      "max_z_mm": 11.0,
+      "edge_margin_mm": 32.58,
+      "forbidden_margin_lower_bound_mm": 37.99,
+      "feature_counts": {
+        "Inner wall": 176,
+        "Outer wall": 184,
+        "Gap infill": 40,
+        "Bottom surface": 2,
+        "Internal solid infill": 22,
+        "Sparse infill": 68,
+        "Floating vertical shell": 24,
+        "Bridge": 13,
+        "Top surface": 27,
+        "Custom": 1
+      },
+      "objects_with_toolpaths": 2,
+      "project": "P2S_Fit_Check.3mf",
+      "plate": 2,
+      "name": "Fit - Yamabuki",
+      "slot": 2,
+      "objects": 2,
+      "grams": 5.492,
+      "seconds": 1336,
+      "bounds_mm": [
+        [
+          32.583,
+          47.106,
+          0.0
+        ],
+        [
+          132.562,
+          92.894,
+          11.0
+        ]
+      ],
+      "warnings": [],
+      "support": false,
+      "brim": false,
+      "filament_changes": 0,
+      "project_sha256": "7c213c2006999afd2759a62abe09b9308f73b07bd28acb71c25429403c86a66c",
+      "gcode_md5": "c16b22bff00ba4fd531a6afaacb28909"
+    },
+    {
+      "layers": 113,
+      "layer_height_mm": 0.2,
+      "extrusion_segments": 162996,
+      "travel_segments": 19484,
+      "max_z_mm": 22.6,
+      "edge_margin_mm": 13.93,
+      "forbidden_margin_lower_bound_mm": 19.39,
+      "feature_counts": {
+        "Inner wall": 826,
+        "Outer wall": 834,
+        "Bottom surface": 5,
+        "Gap infill": 396,
+        "Internal solid infill": 479,
+        "Sparse infill": 283,
+        "Floating vertical shell": 32,
+        "Bridge": 15,
+        "Top surface": 107,
+        "Overhang wall": 2,
+        "Custom": 1
+      },
+      "objects_with_toolpaths": 4,
+      "project": "Stackchan_Strider_P2S.3mf",
+      "plate": 1,
+      "name": "Frame - Ruri",
+      "slot": 1,
+      "objects": 4,
+      "grams": 36.71,
+      "seconds": 5314,
+      "bounds_mm": [
+        [
+          17.4,
+          13.938,
+          0.0
+        ],
+        [
+          195.4,
+          229.0,
+          22.575
+        ]
+      ],
+      "warnings": [],
+      "support": false,
+      "brim": false,
+      "filament_changes": 0,
+      "project_sha256": "947f4fa04e4535d284b64d226a8ce90ebd40346db9ac456ee58ca38b02a7754b",
+      "gcode_md5": "24344b682fa4ed2e41e6317eb91529bf"
+    },
+    {
+      "layers": 288,
+      "layer_height_mm": 0.2,
+      "extrusion_segments": 430541,
+      "travel_segments": 56390,
+      "max_z_mm": 57.6,
+      "edge_margin_mm": 10.19,
+      "forbidden_margin_lower_bound_mm": 9.99,
+      "feature_counts": {
+        "Inner wall": 2542,
+        "Outer wall": 2853,
+        "Bottom surface": 17,
+        "Gap infill": 843,
+        "Internal solid infill": 638,
+        "Sparse infill": 1097,
+        "Floating vertical shell": 293,
+        "Bridge": 70,
+        "Top surface": 251,
+        "Overhang wall": 36,
+        "Custom": 1
+      },
+      "objects_with_toolpaths": 13,
+      "project": "Stackchan_Strider_P2S.3mf",
+      "plate": 2,
+      "name": "Accent - Yamabuki",
+      "slot": 2,
+      "objects": 13,
+      "grams": 68.379,
+      "seconds": 10896,
+      "bounds_mm": [
+        [
+          14.3,
+          10.2,
+          0.0
+        ],
+        [
+          243.236,
+          245.037,
+          57.6
+        ]
+      ],
+      "warnings": [],
+      "support": false,
+      "brim": false,
+      "filament_changes": 0,
+      "project_sha256": "947f4fa04e4535d284b64d226a8ce90ebd40346db9ac456ee58ca38b02a7754b",
+      "gcode_md5": "e356379063e1bf1a5ce9b88a00186c37"
+    },
+    {
+      "layers": 61,
+      "layer_height_mm": 0.2,
+      "extrusion_segments": 243793,
+      "travel_segments": 36723,
+      "max_z_mm": 12.2,
+      "edge_margin_mm": 14.39,
+      "forbidden_margin_lower_bound_mm": 9.39,
+      "feature_counts": {
+        "Inner wall": 1250,
+        "Outer wall": 1353,
+        "Gap infill": 630,
+        "Bottom surface": 17,
+        "Internal solid infill": 855,
+        "Sparse infill": 227,
+        "Top surface": 331,
+        "Floating vertical shell": 123,
+        "Bridge": 69,
+        "Custom": 1
+      },
+      "objects_with_toolpaths": 40,
+      "project": "Stackchan_Strider_P2S.3mf",
+      "plate": 3,
+      "name": "Links - Ruri",
+      "slot": 1,
+      "objects": 40,
+      "grams": 19.628,
+      "seconds": 4186,
+      "bounds_mm": [
+        [
+          14.4,
+          17.0,
+          0.0
+        ],
+        [
+          239.49,
+          118.6,
+          12.1
+        ]
+      ],
+      "warnings": [],
+      "support": false,
+      "brim": false,
+      "filament_changes": 0,
+      "project_sha256": "947f4fa04e4535d284b64d226a8ce90ebd40346db9ac456ee58ca38b02a7754b",
+      "gcode_md5": "82ae7f5c6ae3f3408c8c6ebb07a5c447"
+    }
+  ]
+}

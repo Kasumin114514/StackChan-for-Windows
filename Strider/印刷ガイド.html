@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strider ｜ P2S の印刷手順と層プレビュー</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e42;background:#f2f4f5;font:15px/1.7 "Yu Gothic UI",Meiryo,sans-serif}main{max-width:1120px;margin:auto;padding:24px 24px 70px}header{border-top:4px solid #004c97;display:flex;align-items:center;justify-content:space-between;padding-top:19px;gap:16px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font:700 clamp(28px,4vw,39px)/1.2 "Segoe UI",sans-serif;letter-spacing:-1px}h2{font-size:21px;margin:25px 0 9px}h3{font-size:17px;margin-bottom:5px}small,.small{font-size:13px;color:#466077}a{color:#004c97;text-underline-offset:3px}
+.action{display:inline-block;color:white;background:#004c97;border:1px solid #004c97;border-radius:7px;padding:10px 14px;text-decoration:none;font-weight:bold}.light{color:#004c97;background:white}header div+div{display:flex;flex-wrap:wrap;gap:9px}
+.params{margin:19px 0;background:#122e48;border-radius:12px;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 19px;justify-content:space-between;color:#fff;font-weight:bold}.params span{white-space:nowrap}.params small{margin-right:7px;color:#b5cede;font-size:12px;font-weight:normal}
+article,.card,.box{background:white;border:1px solid #d5dfe5;border-radius:13px;padding:20px}
+.work{display:grid;grid-template-columns:1fr 1.07fr;gap:16px}.work h2{margin:0 0 6px}.warn{padding:13px 15px;margin-top:14px;border-left:4px solid #c05333;background:#fff2e9;color:#74311a;border-radius:3px;font-size:14px}
+.plates button{width:100%;display:grid;grid-template-columns:12px auto 1fr auto;align-items:center;text-align:left;gap:10px;cursor:pointer;border:1px solid #d8e1e6;background:white;border-radius:7px;padding:10px;margin-top:7px;color:#1a344a;font:inherit}.plates button[aria-pressed=true]{background:#e9f3fc;border-color:#155ea8;box-shadow:inset 3px 0 #155ea8}.plates button:hover{border-color:#2165a9}.chip{display:inline-block;width:11px;height:11px;border-radius:50%;background:#004c97}.gold{background:#ffb500}
+.plates strong{font:700 16px "Segoe UI",sans-serif}.plates em{font-style:normal;font-size:14px}.plates small{text-align:right;white-space:nowrap}.sub{margin:13px 0 1px;font-size:13px;font-weight:bold;color:#39516b}
+.canvasHead,.slider,.ctl{display:flex;justify-content:space-between;gap:10px;align-items:center}.canvasHead strong{font-size:18px}.canvasHead,.ctl{flex-wrap:wrap}.slider input{flex:1;min-width:50px;accent-color:#004c97}.slider button,.ctl button{padding:4px 10px;background:white;border:1px solid #c4d1dc;border-radius:5px;color:#203e5e;cursor:pointer}
+canvas{display:block;width:100%;max-width:390px;margin:5px auto 10px;aspect-ratio:1}.ctl{font-size:13px;margin-top:9px}.ctl label,.ctl input{cursor:pointer}input{accent-color:#004c97}output{font-size:13px;font-variant-numeric:tabular-nums}.hint{font-size:13px;color:#526679;margin-top:10px}.plan{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box ol,ol{margin:7px 0;padding-left:1.4em}li{margin-bottom:6px}.overflow{overflow:auto}table{background:white;width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{border-bottom:1px solid #d6dfe5;padding:8px 12px;text-align:left}th{background:#e5ecf2}.qty{text-align:center}label:has(input:checked){color:#597b66}.group th{background:#eaf1f9}footer{font-size:13px;margin-top:24px;color:#445d73}footer p,.bom p{margin:10px 0}.card p{margin-top:6px}.checks{display:flex;gap:9px 15px;flex-wrap:wrap;margin-top:16px;font-size:13px}.checks a{white-space:nowrap}
+@media(max-width:875px){.work,.plan{grid-template-columns:1fr}main{padding:16px 12px}.card,article,.box{padding:14px}.plates button{gap:7px;padding:8px}.plates small,.plates em{font-size:12px}.plates strong{font-size:14px}}@media(max-width:410px){.plates button{grid-template-columns:12px auto 1fr}.plates small{grid-column:2/4;text-align:left}}
+@media print{body{background:white;font-size:11pt}.action,.slider,.ctl{display:none}.params{color:black;background:white;padding:0}.params small{color:#333}.work,.plan{display:block}.box,article,tr{break-inside:avoid}.overflow{overflow:visible}table{font-size:9pt;white-space:normal}article{margin-top:10px}}
+ 
+.single-line{display:flex;align-items:stretch;gap:7px;margin-top:7px}
+.single-line button{margin-top:0;min-width:0;flex:1;gap:7px;padding:9px}
+.single-line a{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:13px;font-weight:bold;background:#004c97;border-radius:7px;color:white;padding:0 11px;text-decoration:none}
+.single-line a:hover,.single-line a:focus-visible{background:#123858;text-decoration:underline}
+.single-line a span{font-size:16px}
+.single-line em{white-space:nowrap}
+.plates .single-line button{grid-template-columns:11px auto 1fr auto}
+.plates .single-line button small{grid-column:auto}
+.fileMode{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#334e65;min-height:32px;margin:5px 0 0}
+.fileMode label{cursor:pointer}
+.fileMode label:has(input:checked){color:#004c97}
+@media(max-width:1040px) and (min-width:876px),(max-width:490px){
+.plates .single-line button{grid-template-columns:11px auto 1fr;padding:7px 9px;gap:1px 8px}
+.plates .single-line button small{grid-column:2/4;text-align:left}
+.plates .single-line em{font-size:12px}
+.single-line a{padding:0 9px}
+}
+@media print{.single-line a,.fileMode{display:none}}
+</style>
+<main>
+<header><div><h1>StackChan Strider</h1><p>P2S Combo　/　PRINSFIL PLA　/　Textured PEI Plate</p></div>
+<div><a class="action" href="03_BambuStudio/P2S_Fit_Check.3mf" download>関節の試し刷り · 2枚</a><a class="action light" href="03_BambuStudio/Stackchan_Strider_P2S.3mf" download>本番3枚入り · 一括保存</a></div></header>
+<div class="params"><span><small>ノズル径</small>0.4 mm</span><span><small>積層</small>0.20 mm</span><span><small>ノズル</small>210°C</span><span><small>ベッド</small>55°C</span><span><small>最大体積速度</small>10 mm³/s</span><span><small>サポート</small>なし</span></div>
+<div class="work">
+<article><h2>印刷する順番</h2>
+<p class="small">プレート名で経路を表示し、右の「3MF保存」でその1枚だけを保存できます。各プレートは単色です。</p>
+<div id="plates" class="plates"><p class="sub">関節の試し刷り  ·  5個　約35分 ／ 6.6 g</p>
+<button type="button" aria-pressed="false"><span class="chip"></span><strong>リンクと留め具</strong><em>瑠璃 · 3個</em><small>13分 ／ 1.1 g</small></button>
+<button type="button" aria-pressed="false"><span class="chip gold"></span><strong>三角板</strong><em>山吹 · 2個</em><small>22分 ／ 5.5 g</small></button>
+<p class="sub">本番  ·  57個　約5時間40分 ／ 124.7 g</p>
+<div class="single-line"><button type="button" aria-pressed="false"><span class="chip"></span><strong>Frame</strong><em>瑠璃 · 4個</em><small>1時間29分 ／ 36.7 g</small></button><a href="03_BambuStudio/P2S_01_Frame_Ruri.3mf" download="P2S_01_Frame_Ruri.3mf" aria-label="Frameの3MFを保存"><span aria-hidden="true">↓</span>3MF保存</a></div>
+<div class="single-line"><button type="button" aria-pressed="false"><span class="chip gold"></span><strong>Accent</strong><em>山吹 · 13個</em><small>3時間2分 ／ 68.4 g</small></button><a href="03_BambuStudio/P2S_02_Accent_Yamabuki.3mf" download="P2S_02_Accent_Yamabuki.3mf" aria-label="Accentの3MFを保存"><span aria-hidden="true">↓</span>3MF保存</a></div>
+<div class="single-line"><button type="button" aria-pressed="false"><span class="chip"></span><strong>Links</strong><em>瑠璃 · 40個</em><small>1時間10分 ／ 19.6 g</small></button><a href="03_BambuStudio/P2S_03_Links_Ruri.3mf" download="P2S_03_Links_Ruri.3mf" aria-label="Linksの3MFを保存"><span aria-hidden="true">↓</span>3MF保存</a></div>
+</div>
+<div class="warn"><b>右奥の4分の1は造形不可です。</b><br>左手前が原点です。XとYが両方128 mm以上になる位置には造形しません。自動整列、中央配置、向きの自動変更は避けてください。</div>
+<p class="hint">本番は個別版の3ファイルを各1回、または3枚入りを各プレート1回印刷してください。両方を印刷すると2台分になります。本番用だけで1台分です。試し刷りは予備にすると、部品を削除せずにそのまま進められます。</p>
+</article>
+<article><div class="canvasHead"><strong id="label">本番を確認</strong><output id="position"></output></div>
+<canvas width="960" height="960" aria-label="造形範囲と選択中の層の経路"></canvas>
+<div class="slider"><button id="prev" aria-label="前の層">−</button><input id="layer" type="range" min="1" max="113" value="1" aria-label="層"><button id="next" aria-label="次の層">＋</button></div>
+<div class="ctl"><button id="first">初層</button><button id="last">最終層</button><label><input id="travel" type="checkbox">移動を表示</label><label><input id="floor" type="checkbox" checked>全層の輪郭</label></div>
+<div class="fileMode"><span id="which">本番用の経路</span><label><input type="checkbox" id="single" checked> 個別版を表示</label></div>
+<p id="summary" class="hint"></p><p class="hint">濃い線は造形、薄い灰色は全層を重ねた形状です。緑の線は樹脂を出さない移動で、禁止範囲を横切ることがあります。標準の開始・終了動作は省略しています。</p></article>
+</div>
+<div class="checks"><a href="04_Checks/verification.json">試し刷り・3枚入りの造形記録</a><a href="04_Checks/single_plates.json">個別版の造形記録</a><a href="#parts">部品表へ</a><a href="#assembly">組み立てへ</a></div>
+<h2>プリンターの準備</h2>
+<div class="plan">
+<section class="box"><h3>材料とAMS</h3><p><b>個別版は各ファイルに1色だけ入っています。</b> Accentもフィラメント番号は1です。印刷画面では必ず山吹のスロットに割り当ててください。</p><p class="small">試し刷りと3枚入りのプロジェクトでの番号</p><p><i class="chip"></i>　プロジェクト1　<b>瑠璃</b>　骨格・リンク・留め具</p>
+<p><i class="chip gold"></i>　プロジェクト2　<b>山吹</b>　歯車・ヨーク・脚</p>
+<ol><li>AMSの実際の装填スロットをどちらも <b>Generic PLA</b> に設定します。送信前に、プロジェクトの色と装填した色を対応させます。</li>
+<li>初回は<b>色ごとに流量比とK値を校正</b>してください。0.98は流量比の開始値です。K値は未測定です。実際のスプール表示とメーカーの最新指定を優先します。</li>
+<li>毎回の乾燥は不要です。破裂音・気泡・糸引き・表面荒れがある場合は50°Cで6～8時間から試します。乾燥後はすぐ使うか密閉保管してください。</li></ol></section>
+<section class="box"><h3>印刷前の確認</h3><ol>
+<li>3MFをBambu Studioで<b>プロジェクトとして開き、保存済みの設定を保持</b>します。機種はP2S、実ノズルは0.4 mm、プレートはTextured PEIです。プレートやノズルを交換した後は再レベリングしてください。</li>
+<li>「0.20mm Standard」を基に、倍率100%、壁2周、充填15%です。210°C／55°Cは初層から共通です。各プレートを再スライスし、全層と部品数、移動、サポート・ブリムなし、右奥に造形がないことを確認します。</li>
+<li>初層を目視してください。浮き、引きずり、ノズルへの付着が出たら停止します。特に小さなCクリップに注意してください。完了後は室温近くまで冷まして取り外します。</li></ol></section>
+</div>
+<h2>関節を先に確認する</h2>
+<section class="card"><p>試し刷りの瑠璃のリンク4と山吹の上下三角板を合わせ、EとGの溝に瑠璃のCクリップを横からはめます。クリップが外れず、指で軽く回れば、本番のFrame → Accent → Linksへ進みます。</p><p>試し刷りを本番に使う場合だけ、本番から上下の三角板各1個、リンク4を1個、Cクリップ2個を除いて再スライスします。その場合はここに示した経路と見積もりが変わります。</p></section>
+<h2 id="assembly">組み立てるとき</h2>
+
+<ol>
+<li>側板の突起を外側に向け、左側にピニオン、右側にスリーブを取り付けます。両端のクランクピンの位相は180°です。</li>
+<li>ターンテーブル歯車は組み付け時に歯を下に向けます。円板を手で回し、左右のクランクが連動することを確認してからヨークを装着します。</li>
+<li>脚の刻印は同じ英字を接続します。右は後ろ脚、左は前脚から組み、右前・左後ろの下三角板は裏返します。重ねる順番は<a href="https://yeq6x.github.io/stackchan-strider/">作者の図解ガイドの手順6・7</a>で確認できます。</li>
+</ol>
+<p>歩行には専用ファームが必要です。書き換える前に現在の本体データをバックアップし、歩行時はUSBケーブルを抜いてください。<a href="https://github.com/Yeq6X/stackchan-strider/blob/main/firmware/README.md">作者のファームウェア手順</a></p>
+
+<h2>STLと原本の扱い</h2><p>印刷には上のP2S用3MFを推奨します。<b>STLにはプリンター・温度・禁止範囲の設定がありません。</b> 3枚のSTLの座標も更新済みですが、読み込み時に中央へ移されることがあります。使用する際はmm・等倍で位置を確認してください。</p>
+<p class="checks"><a href="01_Plates/01_Frame.stl" download>Frame STL</a><a href="01_Plates/02_Accent.stl" download>Accent STL</a><a href="01_Plates/03_Links.stl" download>Links STL</a><a href="03_BambuStudio/stackchan_strider.3mf">作者の原本（A1 mini用・P2Sに送信しない）</a></p>
+<section class="bom" id="parts"><h2>部品チェック表と個別STL</h2>
+<p>「02_Parts」の各ファイルには1個ずつ入っています。ファイル名の末尾が「_x4」なら1台分に4個必要です。再印刷したいときは部品のファイル名を選びます。</p>
+<div class="overflow"><table><thead><tr><th>部品</th><th class="qty">個数</th><th>個別ファイル</th><th>造形時の向き</th></tr></thead><tbody><tr class="group"><th colspan="4" style="color:#004c97">Frame  ·  瑠璃　4個</th></tr>
+    <tr><td><label><input type="checkbox"> 側板</label></td>
+        <td class="qty">2</td><td><a href="02_Parts/side_plate_x2.stl" download>side_plate_x2.stl</a></td>
+        <td>内面を下、スタッドを上</td></tr><tr><td><label><input type="checkbox"> デッキ</label></td>
+        <td class="qty">1</td><td><a href="02_Parts/deck_x1.stl" download>deck_x1.stl</a></td>
+        <td>そのまま(ボスを上)</td></tr><tr><td><label><input type="checkbox"> ソケット枠</label></td>
+        <td class="qty">1</td><td><a href="02_Parts/socket_frame_x1.stl" download>socket_frame_x1.stl</a></td>
+        <td>上面を下、ツメを上</td></tr></tbody><tbody><tr class="group"><th colspan="4" style="color:#895700">Accent  ·  山吹　13個</th></tr>
+    <tr><td><label><input type="checkbox"> ヨーク</label></td>
+        <td class="qty">1</td><td><a href="02_Parts/yoke_x1.stl" download>yoke_x1.stl</a></td>
+        <td>カラーを下、イヤーパッドを上</td></tr><tr><td><label><input type="checkbox"> ターンテーブル歯車</label></td>
+        <td class="qty">1</td><td><a href="02_Parts/gear_table_x1.stl" download>gear_table_x1.stl</a></td>
+        <td>円板を下、歯と軸を上</td></tr><tr><td><label><input type="checkbox"> ピニオン</label></td>
+        <td class="qty">1</td><td><a href="02_Parts/pinion_x1.stl" download>pinion_x1.stl</a></td>
+        <td>背面を下、歯と筒を上</td></tr><tr><td><label><input type="checkbox"> クランク</label></td>
+        <td class="qty">2</td><td><a href="02_Parts/crank_x2.stl" download>crank_x2.stl</a></td>
+        <td>円板を下、ピンを上</td></tr><tr><td><label><input type="checkbox"> 上の三角板</label></td>
+        <td class="qty">4</td><td><a href="02_Parts/tri_upper_x4.stl" download>tri_upper_x4.stl</a></td>
+        <td>寝かせる</td></tr><tr><td><label><input type="checkbox"> 下の三角板（足）</label></td>
+        <td class="qty">4</td><td><a href="02_Parts/tri_lower_x4.stl" download>tri_lower_x4.stl</a></td>
+        <td>足先の幅広部を上</td></tr></tbody><tbody><tr class="group"><th colspan="4" style="color:#004c97">Links  ·  瑠璃　40個</th></tr>
+    <tr><td><label><input type="checkbox"> リンク1　C–D</label></td>
+        <td class="qty">4</td><td><a href="02_Parts/link_j_x4.stl" download>link_j_x4.stl</a></td>
+        <td>スタッドを上</td></tr><tr><td><label><input type="checkbox"> リンク2　C–F</label></td>
+        <td class="qty">4</td><td><a href="02_Parts/link_k_x4.stl" download>link_k_x4.stl</a></td>
+        <td>寝かせる</td></tr><tr><td><label><input type="checkbox"> リンク3　B–F</label></td>
+        <td class="qty">4</td><td><a href="02_Parts/link_c_x4.stl" download>link_c_x4.stl</a></td>
+        <td>スタッドを上</td></tr><tr><td><label><input type="checkbox"> リンク4　E–G</label></td>
+        <td class="qty">4</td><td><a href="02_Parts/link_f_x4.stl" download>link_f_x4.stl</a></td>
+        <td>スタッドを上</td></tr><tr><td><label><input type="checkbox"> 六角シャフト</label></td>
+        <td class="qty">1</td><td><a href="02_Parts/shaft_x1.stl" download>shaft_x1.stl</a></td>
+        <td>六角の平らな面を下にして寝かせる</td></tr><tr><td><label><input type="checkbox"> スリーブ</label></td>
+        <td class="qty">1</td><td><a href="02_Parts/sleeve_x1.stl" download>sleeve_x1.stl</a></td>
+        <td>立てる</td></tr><tr><td><label><input type="checkbox"> Cクリップ</label></td>
+        <td class="qty">22</td><td><a href="02_Parts/clip_x22.stl" download>clip_x22.stl</a></td>
+        <td>寝かせる</td></tr></tbody></table></div>
+<p>各軸と回転穴の設計上の直径差は0.4 mmで、部品を重ねる面のすきまは0.15 mmです。穴のきつさが気になる場合は、先にリンク4・上下の三角板を各1個とCクリップ2個で組み合わせを確認できます。</p>
+<footer><p><a href="https://media.huroc.org/articles/stackchan-strider-single-servo-jansen-walker/">紹介記事</a>　／　<a href="https://yeq6x.github.io/stackchan-strider/">日本語組立ガイド</a>　／　<a href="https://yeq6x.github.io/stackchan-strider/viewer.html">3Dビューアー</a>　／　<a href="https://github.com/Yeq6X/stackchan-strider/tree/d434dcb0acd8c33072bb4bd9cef2b98621ebd26f">設計データ</a>　／　<a href="LICENSE.txt">MIT License</a></p>
+<p>© 2026 Yeq6X　·　Stackchan Strider　·　d434dcb0ac</p>
+
+<p>2026年12月17日　<a href="https://github.com/bambulab/BambuStudio/releases/tag/v02.09.02.65">Bambu Studio 2.9.2.65</a> で再スライス。時間と使用量は準備時間を含むスライサー推定です。部品の形状と造形向きを維持し、P2SのL字範囲に再配置しました。<a href="https://prinsfil.myshopify.com/products/prinsfil-pla-japanese-traditional-colors">メーカーの色見本</a>に合わせています。実機での印刷と嵌合確認は未実施です。</p></footer></section></main>
+<script src="04_Checks/layers.js"></script>
+<script src="04_Checks/single_layers.js"></script>
+<script>
+const plates=[{"label": "試し刷り 1　瑠璃", "slot": 1, "gap": 48.99, "layers": 45}, {"label": "試し刷り 2　山吹", "slot": 2, "gap": 37.99, "layers": 55}, {"label": "Frame　骨格", "slot": 1, "gap": 19.39, "layers": 113}, {"label": "Accent　歯車と脚", "slot": 2, "gap": 9.99, "layers": 288}, {"label": "Links　リンクと留め具", "slot": 1, "gap": 9.39, "layers": 61}], $=s=>document.getElementById(s), canvas=document.querySelector('canvas'), c=canvas.getContext('2d'), base=document.createElement('canvas');
+base.width=base.height=canvas.width;
+let current=2;
+const bytes=s=>{let raw=atob(s),a=new Uint16Array(raw.length/2);for(let i=0;i<a.length;i++)a[i]=raw.charCodeAt(i*2)+256*raw.charCodeAt(i*2+1);return a};
+function paths(ctx,packed,moves=false){
+ let data=bytes(packed),begin=true;ctx.beginPath();
+ if(moves){for(let i=0;i<data.length;i+=4){
+ if(data[i]==65535){let x=data[i+1]*.01,y=data[i+2]*.01,r=data[i+3]*.01;ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,Math.PI*2)}
+ else{ctx.moveTo(data[i]*.01,data[i+1]*.01);ctx.lineTo(data[i+2]*.01,data[i+3]*.01)}
+ }}else{for(let i=0;i<data.length;){if(data[i]==65535){begin=true;i++;continue}
+ let x=data[i++]*.01,y=data[i++]*.01;if(begin)ctx.moveTo(x,y);else ctx.lineTo(x,y);begin=false;}}
+ ctx.stroke()
+}
+function layers(){
+ let baseData=DATA[current], individual=current>=2 && $('single').checked && typeof SINGLE_LAYERS!=="undefined";
+ $('single').disabled=current<2 || typeof SINGLE_LAYERS==="undefined";
+ $('which').textContent=current<2?'関節の試し刷り':(individual?'個別版 · 1枚':'一括版 · 3枚入り');
+ if(!individual)return baseData;
+ const override=SINGLE_LAYERS[current-2];
+ const merge=key=>baseData[key].map((line,n)=>override[key][n]??line);
+ return {print:merge('print'),move:merge('move')};
+}
+function allLayers(){
+ let b=base.getContext('2d');b.resetTransform();b.clearRect(0,0,960,960);b.setTransform(3.45,0,0,-3.45,45,914);b.strokeStyle='#d5dee6';b.lineWidth=.44;
+ for(let s of layers().print)paths(b,s)
+}
+function draw(){
+ let p=plates[current],i=Number($('layer').value)-1, src=layers();
+ c.resetTransform();c.fillStyle='white';c.fillRect(0,0,960,960);c.setTransform(3.45,0,0,-3.45,45,914);c.fillStyle='#f5f8fa';c.fillRect(0,0,256,256);
+ c.fillStyle='#ffebe4';c.fillRect(128,128,128,128);c.strokeStyle='#f2cfc1';c.lineWidth=.36;
+ for(let k=0;k<256;k+=8){c.beginPath();c.moveTo(128+Math.max(0,k-128),128+Math.min(k,128));c.lineTo(128+Math.min(k,128),128+Math.max(0,k-128));c.stroke()}
+ c.strokeStyle='#d6dfe6';c.lineWidth=.22;for(let j=0;j<=256;j+=16){c.beginPath();c.moveTo(j,0);c.lineTo(j,256);c.moveTo(0,j);c.lineTo(256,j);c.stroke()}
+ c.lineWidth=.6;c.strokeStyle='#52657a';c.strokeRect(0,0,256,256);c.strokeStyle='#b65b3e';c.strokeRect(128,128,128,128);
+ c.resetTransform();c.fillStyle='#9c3f2b';c.textAlign='center';c.font='bold 37px "Yu Gothic UI", sans-serif';c.fillText('造形不可',708,230);c.font='27px "Segoe UI"';c.fillText('X ≥ 128    Y ≥ 128',708,274);c.fillStyle='#314859';c.font='26px "Yu Gothic UI", sans-serif';c.fillText('奥  ＋Y',478,24);c.fillText('手前',490,949);c.fillText('0',36,944);c.fillText('128',486,895);c.fillText('＋X',899,946);c.fillText('128',23,480);
+ if($('floor').checked)c.drawImage(base,0,0);
+ c.setTransform(3.45,0,0,-3.45,45,914);c.lineJoin='round';c.lineCap='round';
+ if($('travel').checked){c.lineWidth=.35;c.strokeStyle='rgba(7,129,98,.6)';paths(c,src.move[i],true)}
+ c.strokeStyle=p.slot===1?'#004c97':'#e89b00';c.lineWidth=.52;paths(c,src.print[i]);
+ $('label').textContent=p.label;$('position').textContent=(i+1)+' / '+p.layers+' 層　Z '+((i+1)*.2).toFixed(2)+' mm';
+ $('summary').textContent='造形線の幅を含め、全層で禁止範囲まで '+p.gap+' mm以上。';
+ $('prev').disabled=i===0;$('next').disabled=i===p.layers-1;
+}
+function setLayer(n){$('layer').value=n;draw()}
+function choose(j){current=j;[...document.querySelectorAll('#plates button')].forEach((el,k)=>el.setAttribute('aria-pressed',k===j));$('layer').max=plates[j].layers;allLayers();setLayer(1)}
+document.querySelectorAll('#plates button').forEach((el,i)=>el.onclick=()=>choose(i));
+$('first').onclick=()=>setLayer(1);$('last').onclick=()=>setLayer(plates[current].layers);
+$('prev').onclick=()=>setLayer(Number($('layer').value)-1);$('next').onclick=()=>setLayer(Number($('layer').value)+1);
+$('single').onchange=()=>{allLayers();draw()};
+for(let n of ['layer','travel','floor'])$(n).oninput=draw;
+if(typeof DATA==="undefined")$('summary').textContent="ZIP全体を展開し、04_Checksフォルダをガイドと同じ場所に置いてください。";else choose(2);
+</script></html>

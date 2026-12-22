@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歩行を試す | StackChan Strider</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#24291f;font:16px/1.83 "Yu Gothic UI","Meiryo",sans-serif}
+main{max-width:940px;padding:30px 22px 60px;margin:auto}
+header{border-top:5px solid #22291e;padding:20px 0 12px}
+strong,h1,h2,h3{line-height:1.45}h1{font-size:clamp(27px,4vw,39px);margin:.35em 0}
+h2{font-size:22px;margin:0 0 14px}h3{font-size:17px;margin:17px 0 4px;color:#185542}
+p,ol,ul{margin:.45em 0}li+li{margin-top:7px}ul,ol{padding-left:1.45em}li::marker{font-weight:bold;color:#176952}
+section{background:#fffefa;padding:24px clamp(15px,4vw,34px);margin:16px 0;border:1px solid #d6d6c9;border-radius:13px}
+section:target{border-color:#31705f}img{display:block;width:100%;border-radius:8px;margin:18px 0 12px;border:1px solid #d6d6c9}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 20px}
+nav a,.chip{background:#daf0dd;text-decoration:none;color:#154634;font-weight:bold;padding:6px 12px;border-radius:6px}
+a{color:#075e54;text-underline-offset:3px}a:hover{color:#7b3912}
+.chip{background:#ffcf58;color:#24291f;font-size:13px;letter-spacing:.09em}
+.note{border-left:4px solid #ee9f27;padding:12px 16px;background:#fff2d9;margin:12px 0}
+.info{background:#e8f3ed;border-color:#41866c}
+code,kbd{font: .95em Consolas,monospace;background:#f1f0e6;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #e2e3d8;padding:8px 6px}th{width:23%;color:#215d4c}
+small,footer{font-size:14px;color:#515849}footer{padding:8px 2px}summary{font-weight:bold;cursor:pointer}
+@media print{body{background:white;font-size:11pt}main{padding:0}nav{display:none}section{padding:12px}tr,h2,h3,img{break-inside:avoid}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="chip">STACKCHAN　/　STRIDER</span>
+<h1>四足歩行を試す</h1>
+<p><strong>画面で試すだけなら、本体もケーブルも不要です。</strong> StackChan.exe を開き、左の「歩行」を選んでください。実機の操作には Strider 専用ファームと Wi-Fi が必要です。</p>
+</header>
+<nav aria-label="目次"><a href="#view">01　3Dで見る</a><a href="#prepare">02　本体の準備</a><a href="#walk">03　試運転</a><a href="#sync">04　脚を合わせる</a><a href="#turn">05　左右に回る</a></nav>
+<section id="view">
+<h2>01　脚の動きを3Dで見る</h2>
+<p>「3D プレビュー」で「前進」をクリック。右側から見て「本体」のチェックを外すと、クランクとリンクの動きが見やすくなります。「停止」で静止し、「クランク」を動かせば1回転を手で追えます。</p>
+<img src="walking.png" width="1240" height="720" style="height:auto" alt="四脚の歩行台に載ったｽﾀｯｸﾁｬﾝの3Dプレビュー。足先の軌跡を右脚はオレンジ、左脚は緑で表示">
+<table>
+<tr><th>操作パネル</th><td>右下の丸いパネルを左クリックしたままドラッグします。上で前進、下で後退、左右でその場旋回します。中央に戻すかボタンを離すと停止します。拡大画面でも操作できます。</td></tr>
+<tr><th>視点</th><td>ドラッグで回転、ホイールで拡大・縮小。ダブルクリックで斜めに戻ります。「拡大」は別ウィンドウを開きます。</td></tr>
+<tr><th>再生</th><td>前進と後退はクリックで連続再生。「歩行速度」のスライダーと − / ＋ で再生中も5〜80 rpmに調整できます。初期値は40 rpmです。「拡大」画面でも同じ設定が使えます。</td></tr>
+<tr><th>足跡・揺れ</th><td>足先の軌跡は右脚がオレンジ、左脚が緑。揺れは脚の接地から計算した機体の傾きです。グリッドは20 mm間隔です。</td></tr>
+<tr><th>分解</th><td>スライダーでパーツの間隔を広げられます。「戻す」で組み立てた状態と初期視点に戻ります。</td></tr>
+<tr><th>足先の座標</th><td>左下で右前・右後・左前・左後を切り替えます。原点はクランク軸とヨー軸の交点で、機体の右が +X、前が +Y、上が +Z。単位は mm です。正面から見たときの機体の右脚は画面の左側です。</td></tr>
+</table>
+<p>設計データの1回転120姿勢を補間しています。接地・遊脚は設計上の予測です。プレビュー中の旋回角度とグリッドの動きは操作を試すためのシミュレーションです。床の滑りや実際の移動距離、部屋の中での向きは計測していません。</p>
+</section>
+<section id="prepare">
+<h2>02　本体を歩行用に準備する</h2>
+<p>Strider は首の左右軸を連続回転させ、その力を傘歯車で脚へ伝えます。通常の撮影用ファームで首の角度を往復させても同じ歩行はできません。歩行台を付けたまま首のホーム操作やダンスを実行しないでください。</p>
+<div class="note"><strong>「モード切替」→「歩行モード」で操作画面が開きます。実機の起動先は登録した機体と専用PC環境で変更できます。</strong><br>
+歩行や旋回調整が完全に止まったことを確認し、操作を切断してください。電源を切って四脚の台を外し、首の周囲を空け、本体だけをUSBで接続します。切り替え中は電源やケーブルを抜かないでください。</div>
+<ol>
+<li>アプリ上部の「モード切替」を開き、下段の「実機の起動先を変更」でCOM番号と準備事項を確認し、チェックを入れます。初回は「通常版を追加して起動」を選びます。アプリが16 MB全体を保存・照合してから2つ目の領域に通常版を追加します。歩行版はそのまま残ります。</li>
+<li>次回からは「通常で起動」または「歩行で起動」を選択します。機体と両方のファームを照合し、起動先が変わるときだけ起動情報を更新して再起動します。タブの移動だけで起動先や実機の動作は変わりません。動作中にタブを離れると停止を要求します。</li>
+<li>通常版は起動後にUSBで自動接続します。歩行用の連続回転設定が残っているときはサーボの電源だけを一度入れ直し、角度制御に戻ったことを確認します。首が停止中の場合はUSBを外し、本体の電源を完全に切って入れ直し、接続し直してください。停止が続く場合はダンスや首を動かす操作をしないでください。</li>
+<li>歩行版を選んだら本体画面で起動を確認し、電源を切ってUSBを外し、歩行台を取り付けます。歩行中は撮影やダンスなど通常版のUSB機能を使えません。</li>
+</ol>
+<p>切り替えの記録は <code>walking\switch.log</code>、初回の保存先は <code>backups</code> 内の末尾が <code>before-dual</code> のフォルダです。個人設定を含むため共有しないでください。配布用ZIPには機体設定やファームは含まれません。</p>
+<details><summary>使用する歩行用ファームの情報</summary>
+<p>作者配布の <a href="https://github.com/Yeq6X/stackchan-strider/releases/tag/v1.1.0">Stackchan Strider v1.1.0</a> を想定しています。準備したPCでは <code>C:\StackChan\walking\firmware\stackchan-strider-v1.1.0.bin</code> に保管しています。アプリの配布用ZIPには含まれません。</p>
+<p>SHA-256 <code>622417da9160e38e815a8b0a991e2b3b4ac118a62b01e8c2d993da63e8bd6b1f</code></p>
+</details>
+</section>
+<section id="walk">
+<h2>03　Wi-Fiにつないで短く試す</h2>
+<p><strong>ここからは歩行用ファームの導入と動作確認が済んだ機体が対象です。</strong> 電源を切った状態で歩行台を装着します。リンクに指やケーブルが触れないようにし、最初は脚が床から浮くように本体を支えてください。</p>
+<h3>接続方法を一つ選びます</h3>
+<ul>
+<li><strong>家の Wi-Fi を使う</strong>　本体のQRコードをスマホで読み、案内に沿って本体を2.4 GHz対応の家庭内ネットワークに接続します。PCも同じLANに接続し、本体IP欄に <code>strider.local</code> を指定します。名前でつながらなければ本体の操作ページに表示されたURLのIPv4アドレスを入力します。</li>
+<li><strong>直接つなぐ</strong>　Windowsで本体の <code>Strider-XXXX</code> に接続し、本体IP欄で <code>192.168.4.1</code> を選びます。この間、PCからインターネットを使えない場合があります。</li>
+</ul>
+<p class="note">操作通信に認証はありません。直接接続のWi-Fiにもパスワードがありません。周囲やネットワークを信頼できる場所で使い、ほかの端末の操作ページは閉じてください。</p>
+<ol>
+<li>USB接続を切断し、ケーブルを外します。起動直後に脚が勝手に動かないことを確認してください。</li>
+<li>ホームの「歩行 Wi-Fi 接続」を押します。接続先が変わったときは左の「歩行」→「実機 Wi-Fi」で本体IPを入力し、「接続」を押します。接続できたIPはこのPCに保存されます。停止表示と電池電圧が出るのを待ちます。接続するだけでは歩行指令を送りません。</li>
+<li>「装着済・USBを外した」をチェック。「歩行速度」を初期値の20%かそれ以下にして「前進」を短く押し、離して止まるか確認します。「後退」も同様です。引っかかるときは停止し、電源を切ってリンクや歯車を確認します。</li>
+<li>問題がなければ、障害物や段差がない平らな床で試します。前後が逆ならPCから切断し、作者の操作ページの設定で「前進と後退を入れ替える」を変更してください。ページを閉じてから再接続します。</li>
+</ol>
+<h3>操作パネルで向きを変える</h3>
+<p>「装着済・USBを外した」を確認したら、右下の操作パネルの中央を左ボタンで押し、そのまま動かします。方向を直接押すこともできます。カーソルを重ねただけでは動きません。</p>
+<ul>
+<li><strong>上・下</strong>　機体の前後に進みます。中央から離すほど加速し、外周で「歩行速度」の設定値に達します。パネル右上に指令値が出ます。</li>
+<li><strong>左・右</strong>　旋回調整が済んだ機体で、その場で向きを変えます。進みたい向きになったら上へドラッグしてください。未調整の左右は無効です。</li>
+<li><strong>斜め</strong>　上下・左右のうち大きく倒した方向を選びます。境界付近では直前の方向を優先します。前進と旋回は同時には行えません。方向の切替時には停止応答を待ちます。</li>
+<li><strong>停止</strong>　中央に戻す、ボタンを離す、パネルの外に出す、または Esc キーを押すと停止を要求します。中央に戻した場合だけ、押したまま次の方向に動かせます。</li>
+</ul>
+<p class="note info">方向の基準は常に機体の正面です。3Dの視点を変えても操作方向は変わりません。実機の進行方向は目で確認してください。</p>
+<h3>前進・後退の速度を変える</h3>
+<table>
+<tr><th>歩き出す前</th><td>「歩行速度」のスライダーまたは − / ＋ で設定します。速度だけ変えても歩き出しません。</td></tr>
+<tr><th>歩行中</th><td>「前進」か「後退」を押したままホイールを上に回すと加速、下に回すと減速します。ホイールは5段階分ずつ、<kbd>↑</kbd> と <kbd>↓</kbd> は1段階ずつ変わります。ボタンからポインターを外すと止まります。</td></tr>
+<tr><th>設定範囲</th><td>下限10%、初期値20%。接続前の仮上限は80%で、接続時に本体の設定に合わせます。選択値が上限を超えると上限まで下がります。旋回と旋回調整の速さは固定です。</td></tr>
+</table>
+<p>表示する%は前後方向の駆動指令です。実際の移動速度は床や脚への負荷によって変わります。アプリから本体の上限設定を書き換えることはありません。<a href="https://github.com/Yeq6X/stackchan-strider/blob/main/firmware/src/main.cpp">Striderの速度変換処理</a>に合わせて、指定できる値だけを表示します。</p>
+<p class="note info"><strong>通常の歩行は方向ボタンを押している間だけです。</strong> ボタンを離す、カーソルが外れる、「停止」、Esc、別タブへの切替、アプリがフォーカスを失う、切断時に停止を要求します。通信が途切れると、通常の歩行は本体側の約0.9秒の監視タイマーで停止します。停止したことを目で確認してください。応答がなく動き続ける場合は脚に触れずに本体の電源を切ってください。</p>
+</section>
+<section id="sync">
+<h2>04　3D表示を実際の脚に合わせる</h2>
+<p>歩行台の組み方によって首の回転と脚の位置の関係が変わります。接続直後の「仮の位相」は初期の目安です。停止中に次の操作で合わせます。</p>
+<ol>
+<li>「右側」を選び、実機を同じ側から見ます。手前のクランクピンとリンクの向きに注目します。</li>
+<li>「クランク」を動かし、ピンと脚が実機と同じ位置に見えたら「位置合わせ」を押します。スライダーを動かしても実機は動きません。</li>
+<li>短く「前進」して確かめます。画面の回転だけが逆に見える場合は停止して「逆」をチェックし、もう一度位置を合わせます。この設定は表示専用で、切断すると解除されます。</li>
+</ol>
+<p>本体から受けるサーボ位置を基にクランクと4本の脚の姿勢を推定します。「角度保留」は読み取れない区間や急な値の飛びを検出した状態です。読み取れる位置に戻るまで直前の有効値を使います。脚ごとの角度や接地を測るセンサーは使用していません。</p>
+</section>
+<section id="turn">
+<h2>05　左右に回る</h2>
+<p>前後移動が正常にできてから、旋回を使いたい場合だけ実施します。前後移動には旋回の調整は不要です。</p>
+<div class="note"><strong>「旋回調整…」を承認すると自動で動きます。</strong> 約8秒前進し、続いて約8秒後退します。通信が切れてもこの調整は続きます。前方60 cm以上と後ろにも十分な空間を取り、平らな床で必ず見守ってください。</div>
+<p>「旋回調整…」を押し、確認画面で開始します。途中でやめるには「停止」を押します。調整が本体に保存され「旋回調整済み」と表示されたら「左旋回」「右旋回」を短く押します。旋回の強さは固定で、前進しながらの旋回には対応していません。組み直したとき、左右が逆のときは再調整します。</p>
+</section>
+<footer>
+<p>モデルと歩行の設計　<a href="https://yeq6x.github.io/stackchan-strider/viewer.html">作者の3Dビューア</a> ／ <a href="https://github.com/Yeq6X/stackchan-strider/tree/d434dcb0acd8c33072bb4bd9cef2b98621ebd26f">設計データ</a> ／ <a href="https://github.com/Yeq6X/stackchan-strider/blob/main/firmware/README.md">ファームの操作仕様</a></p>
+<p>© 2026 Yeq6X　<a href="../tools/walk_assets/LICENSE-Strider.txt">MIT License</a>　© 2021 M5Stack　<a href="../tools/walk_assets/LICENSE-M5-Hardware.txt">MIT License</a></p>
+</footer>
+</main>
+</body>
+</html>
