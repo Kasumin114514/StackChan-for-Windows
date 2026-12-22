@@ -13,11 +13,12 @@ __pycache__/
 /tools/wheels/
 /deps/
 /fixtures/
-# Only the public LLM630 package index is tracked.
+# Track the public package list and its source notes. Keep local downloads private.
 /.cache/*
 !/.cache/llm630/
 /.cache/llm630/*
 !/.cache/llm630/manifest.json
+!/.cache/llm630/README.md
 # Local connection details, flash snapshots and run data
 /walking/
 /backups/
