@@ -8,3 +8,6 @@
 *.gz binary
 *.3mf binary
 *.stl binary
+*.md text eol=lf
+# Match the reference bytes verified by tools/nade_speech.py on Windows.
+firmware/examples/cores3/main/nade_voices.h text eol=crlf
