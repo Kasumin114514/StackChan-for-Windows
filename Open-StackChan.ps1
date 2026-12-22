@@ -1,3 +1,11 @@
+<#
+.SYNOPSIS
+Open a PowerShell session with the project virtual environment active.
+.EXAMPLE
+.\Open-StackChan.ps1
+.NOTES
+To start the desktop UI inside this shell, run python tools\stackchan_app.py.
+#>
 [CmdletBinding()]
 param()
 

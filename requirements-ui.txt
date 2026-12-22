@@ -1,2 +1,3 @@
+# Desktop UI (Python 3.12 with Tk). The optional native worker builds separately.
 Pillow==12.3.0
 pyserial==3.5

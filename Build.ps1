@@ -1,3 +1,13 @@
+<#
+.SYNOPSIS
+Build the Windows launcher, camera and speech worker, and Strider viewer.
+.PARAMETER OpenCvRoot
+Path to an OpenCV 4.5.5 Windows build with headers and x64 import libraries.
+.EXAMPLE
+.\Build.ps1 -OpenCvRoot C:\opencv\build
+.NOTES
+Keep the OpenCV and Strider notices with redistributed builds. See THIRD_PARTY_NOTICES.md.
+#>
 [CmdletBinding()]
 param(
     [string] $OpenCvRoot = (Join-Path $PSScriptRoot 'deps\opencv')

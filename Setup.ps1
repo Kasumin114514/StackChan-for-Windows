@@ -1,3 +1,10 @@
+<#
+.SYNOPSIS
+Prepare the offline development environment using local Python and wheels.
+.DESCRIPTION
+Expects tools\python and tools\wheels from an offline distribution. For a source
+checkout, use the virtual environment and requirements-ui.txt described in README.md.
+#>
 [CmdletBinding()]
 param()
 

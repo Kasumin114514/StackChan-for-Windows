@@ -1,3 +1,4 @@
+// Entry point for the Windows ZIP. Source checkouts start at tools/stackchan_app.py.
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <filesystem>

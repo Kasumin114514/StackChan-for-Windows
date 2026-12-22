@@ -1,3 +1,15 @@
+<#
+.SYNOPSIS
+Build the CoreS3 firmware derived from xangi-stackchan in the local PlatformIO environment.
+.PARAMETER Upload
+Write the firmware to the connected device after a successful build.
+.PARAMETER Port
+Serial port used for an explicitly requested upload.
+.EXAMPLE
+.\Build-Firmware.ps1
+.NOTES
+See firmware/README.md for dependencies and the terms covering the built-in audio.
+#>
 [CmdletBinding(DefaultParameterSetName = 'Build')]
 param(
     [Parameter(Mandatory, ParameterSetName = 'Upload')] [switch] $Upload,
